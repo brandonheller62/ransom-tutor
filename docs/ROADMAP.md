@@ -18,8 +18,8 @@ and self-serve account deletion. Supabase "Confirm email" is OFF (done
 2026-10-12; verified sign-up returns a session immediately). Keep it off: the
 built-in mailer can't reach students.
 The model calls run on **Anthropic** (`ANTHROPIC_API_KEY` is set in prod): the
-chat tutor uses **`claude-sonnet-5-5`** (fast + cost-efficient) and quiz generation +
-FRQ grading use **`claude-opus-5-5`** (`lib/llm.ts`, since 2026-08-20). If the
+chat tutor uses **`claude-sonnet-5-6`** (fast + cost-efficient) and quiz generation +
+FRQ grading use **`claude-opus-5-6`** (`lib/llm.ts`, since 2026-08-20). If the
 Anthropic key is ever removed, both paths fall back to the **OpenAI bridge
 (`gpt-5-mini`)** with no code change.
 
@@ -62,7 +62,7 @@ logs).
 ## 👉 WHERE THINGS STAND
 
 All five milestones are built, deployed, and verified in production, and the app
-runs on **Anthropic** in prod (`claude-sonnet-5-5` chat / `claude-opus-5-5` quizzes).
+runs on **Anthropic** in prod (`claude-sonnet-5-6` chat / `claude-opus-5-6` quizzes).
 Recent additions beyond the original milestones: three new courses (2026-08-20),
 mode-switching + mode-aware starter prompts, retry/error handling for transient
 LLM failures, the mobile UI overhaul, and the currency guard in `app/Markdown.tsx`
@@ -88,7 +88,7 @@ The chat tutor is wired end to end and verified responding:
 - ✅ `app/api/chat/route.ts` — receives message + course + unit + mode + difficulty,
   calls `retrieveContext()` for syllabus grounding, builds the prompt via
   `lib/prompts.ts`, and streams the reply. **Dual-provider:** Anthropic
-  (`claude-sonnet-5-5`) when `ANTHROPIC_API_KEY` is set, otherwise OpenAI
+  (`claude-sonnet-5-6`) when `ANTHROPIC_API_KEY` is set, otherwise OpenAI
   (`gpt-5-mini`).
 - ✅ `app/page.tsx` — Send, Enter, hint buttons, "show answer" gate (2 hints),
   "I solved it", "new problem", New chat (was Reset), and Export all call the live tutor and
@@ -278,7 +278,7 @@ have shipped and are kept here as a record of what was done and where.
       challenge = skeptical peer). A "Teach the Tutor" mode button is wired into
       `app/page.tsx` (mode-aware intro bubble + export labels); `mode` flows
       through `app/api/chat/route.ts` unchanged. Verified end to end on the
-      Anthropic chat path (now `claude-sonnet-5-5`).
+      Anthropic chat path (now `claude-sonnet-5-6`).
 - [x] **Mode-aware starter prompts** — DONE (extended to Solution Checker too).
       `getStarterPrompts(mode, unit)` in `lib/courses.ts` returns the chips for
       the chat view: tutor mode keeps the hand-written per-unit questions in

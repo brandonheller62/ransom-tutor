@@ -37,7 +37,7 @@ Then open **http://localhost:3000**. To stop the server, press **Ctrl + C** in t
 
 > The app needs a model key + the Supabase and Voyage keys in `.env.local` to respond
 > (see **Secrets** below), and you'll need to sign in, since every page and API route
-> requires an account. It uses Anthropic (`claude-sonnet-5-5` for the chat tutor, `claude-opus-5-5` for
+> requires an account. It uses Anthropic (`claude-sonnet-5-6` for the chat tutor, `claude-opus-5-6` for
 > quiz grading) when `ANTHROPIC_API_KEY` is set, otherwise falls back to OpenAI
 > (`gpt-5-mini`).
 
@@ -132,9 +132,9 @@ npm run ingest -- "./course-materials/quant-finance/syllabus/Quantitative-Financ
    is generated in the background while the student works the current one, so "Next"
    is instant, and each request carries the questions already asked so the session
    doesn't repeat itself. Models (when
-   `ANTHROPIC_API_KEY` is set): the chat tutor runs on **Anthropic `claude-sonnet-5-5`**
+   `ANTHROPIC_API_KEY` is set): the chat tutor runs on **Anthropic `claude-sonnet-5-6`**
    (fast and cost-efficient), while quiz generation and FRQ grading (`lib/llm.ts`) run on
-   **`claude-opus-5-5`** for the extra judgment grading needs. Without an Anthropic key it
+   **`claude-opus-5-6`** for the extra judgment grading needs. Without an Anthropic key it
    falls back to **OpenAI `gpt-5-mini`** — chosen automatically per request.
 4. **Accounts**: students sign in with **Supabase Auth** (email + password). The API
    routes check the student's token and write to the database *as that student*, so
